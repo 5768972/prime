@@ -1307,8 +1307,7 @@ button:focus-visible {
   gap: 5px;
   margin-top: -4px;
 }
-.menu-event-badge,
-.menu-diff-badge {
+.menu-event-badge {
   display: inline-flex;
   align-items: center;
   padding: 4px 8px;
@@ -1316,16 +1315,9 @@ button:focus-visible {
   font-size: 10.5px;
   font-weight: 700;
   line-height: 1.25;
-}
-.menu-event-badge {
   background: #F7DFD6;
   border: 1px solid #EDC3B4;
   color: #9B4B35;
-}
-.menu-diff-badge {
-  background: #F6EBD9;
-  border: 1px solid #E5CEAE;
-  color: #8A5A32;
 }
 .meal { display: flex; flex-direction: column; gap: 5px; }
 .meal-label {
@@ -1416,13 +1408,6 @@ button:focus-visible {
 .dot-lunch { background: #8E6B45; }
 .dot-pm { background: #A8B08F; }
 .dot-holiday { background: #C7C0B5; }
-.diff-mark {
-  display: inline-block;
-  width: 9px; height: 9px;
-  border-radius: 3px;
-  background: #F6EBD9;
-  border: 1px solid #D9B88D;
-}
 
 .menu-board-notes {
   display: grid;

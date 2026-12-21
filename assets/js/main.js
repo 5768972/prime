@@ -184,30 +184,6 @@
       });
     }
 
-    function differsAsideFromPlainKimchi(a, b) {
-      if (!a || !b) return false;
-      var la = a.lunch || [];
-      var lb = b.lunch || [];
-      if (la.length !== lb.length) return true;
-      for (var i = 0; i < la.length; i++) {
-        if (la[i] === lb[i]) continue;
-        var isLast = i === la.length - 1;
-        var plainKimchiPair = (la[i] === "백배추김치" && lb[i] === "배추김치") ||
-          (la[i] === "배추김치" && lb[i] === "백배추김치");
-        if (!isLast || !plainKimchiPair) return true;
-      }
-      return false;
-    }
-
-    function diffLabelFor(d) {
-      if (!d.infant || !d.child) return "";
-      var parts = [];
-      if (d.infant.snackAm !== d.child.snackAm) parts.push("오전 간식");
-      if (differsAsideFromPlainKimchi(d.infant, d.child)) parts.push("점심");
-      if (d.infant.snackPm !== d.child.snackPm) parts.push("오후 간식");
-      return parts.join("·");
-    }
-
     function renderNotes() {
       if (personEl) personEl.textContent = menu.nutritionist || "";
       if (!notesEl) return;
@@ -285,8 +261,6 @@
 
         var badges = "";
         if (d.event) badges += '<span class="menu-event-badge">' + esc(d.event) + '</span>';
-        var diffLabel = d.holiday ? "" : diffLabelFor(d);
-        if (diffLabel) badges += '<span class="menu-diff-badge">영아·유아 차이 · ' + esc(diffLabel) + '</span>';
         if (badges) head += '<div class="menu-day-badges">' + badges + '</div>';
 
         var article = document.createElement("article");
