@@ -95,91 +95,243 @@
     });
   });
 
-  /* ---------- 주간 식단표 ---------- */
+  /* ---------- 2026년 12월 식단표 ---------- */
   (function initMenu() {
     var menu = window.PRIME_WEEKLY_MENU;
     var daysEl = $("#menuDays");
-    var tabsEl = $("#menuDayTabs");
-    var weekEl = $("#menuWeekTitle");
-    var badgeEl = $("#menuSampleBadge");
-    var noteEl = $("#menuNote");
-    if (!menu || !daysEl || !tabsEl || !Array.isArray(menu.days)) return;
+    var dayTabsEl = $("#menuDayTabs");
+    var weekTabsEl = $("#menuWeekTabs");
+    var ageTabsEl = $("#menuAgeTabs");
+    var titleEl = $("#menuWeekTitle");
+    var badgeEl = $("#menuWeekBadge");
+    var personEl = $("#menuNutritionist");
+    var notesEl = $("#menuBoardNotes");
+    if (!menu || !daysEl || !dayTabsEl || !weekTabsEl || !ageTabsEl || !Array.isArray(menu.weeks) || !menu.weeks.length) return;
 
-    if (weekEl) weekEl.textContent = menu.weekTitle || "주간 식단";
-    if (badgeEl) {
-      badgeEl.hidden = !menu.sample;
-      badgeEl.textContent = "예시 식단";
+    var ages = Array.isArray(menu.ageTabs) && menu.ageTabs.length ? menu.ageTabs : [
+      { id: "infant", label: "영아", sub: "" },
+      { id: "child", label: "유아", sub: "" }
+    ];
+    var weekIndex = 0;
+    for (var wi = 0; wi < menu.weeks.length; wi++) {
+      if (menu.weeks[wi].id === menu.defaultWeekId) { weekIndex = wi; break; }
     }
-    if (noteEl) noteEl.textContent = menu.note || "";
+    var ageId = menu.defaultAge || ages[0].id;
+    var dayIndex = 0;
 
-    tabsEl.innerHTML = "";
-    daysEl.innerHTML = "";
+    function setActiveTab(container, selector, isActive) {
+      $all(selector, container).forEach(function (tab, i) {
+        var on = isActive(tab, i);
+        tab.classList.toggle("is-active", on);
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+      });
+    }
 
-    menu.days.forEach(function (d, i) {
-      var tab = document.createElement("button");
-      tab.type = "button";
-      tab.className = "menu-tab" + (i === 0 ? " is-active" : "");
-      tab.id = "menuTab" + i;
-      tab.setAttribute("role", "tab");
-      tab.setAttribute("aria-controls", "menuDay" + i);
-      tab.setAttribute("aria-selected", i === 0 ? "true" : "false");
-      tab.textContent = d.day + "요일";
-      tab.addEventListener("click", function () { activateDay(i); });
-      tabsEl.appendChild(tab);
+    function enableArrowKeys(container, selector) {
+      container.addEventListener("keydown", function (e) {
+        if (e.key !== "ArrowRight" && e.key !== "ArrowLeft" && e.key !== "Home" && e.key !== "End") return;
+        var tabs = $all(selector, container);
+        var cur = tabs.indexOf(document.activeElement);
+        if (cur < 0) return;
+        var next = cur;
+        if (e.key === "ArrowRight") next = (cur + 1) % tabs.length;
+        if (e.key === "ArrowLeft") next = (cur - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") next = 0;
+        if (e.key === "End") next = tabs.length - 1;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
+      });
+    }
 
-      var lunchItems = (d.lunch || []).map(function (item) {
-        return "<li>" + esc(item) + "</li>";
-      }).join("");
+    function buildTabs() {
+      weekTabsEl.innerHTML = "";
+      menu.weeks.forEach(function (w, i) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-week-tab";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-controls", "menuDays");
+        btn.setAttribute("data-week", String(i));
+        btn.innerHTML = '<span class="menu-tab-main">' + esc(w.shortLabel) + '</span>' +
+          (w.tabNote ? '<span class="menu-tab-sub">' + esc(w.tabNote) + '</span>' : '');
+        btn.addEventListener("click", function () {
+          if (weekIndex === i) return;
+          weekIndex = i;
+          dayIndex = 0;
+          render();
+        });
+        weekTabsEl.appendChild(btn);
+      });
 
-      var article = document.createElement("article");
-      article.className = "menu-day" + (i === 0 ? " is-active" : "");
-      article.id = "menuDay" + i;
-      article.setAttribute("role", "tabpanel");
-      article.setAttribute("aria-labelledby", "menuTab" + i);
-      article.innerHTML =
-        '<header class="menu-day-head">' +
-          '<span class="menu-day-name">' + esc(d.day) + "</span>" +
-          '<span class="menu-day-en">' + esc(d.dayEn) + "</span>" +
-        "</header>" +
-        '<div class="meal meal-am">' +
-          '<span class="meal-label">오전 간식</span>' +
-          '<p class="meal-text">' + esc(d.snackAm) + "</p>" +
-        "</div>" +
-        '<div class="meal meal-lunch">' +
-          '<span class="meal-label">점심</span>' +
-          '<ul class="lunch-list">' + lunchItems + "</ul>" +
-        "</div>" +
-        '<div class="meal meal-pm">' +
-          '<span class="meal-label">오후 간식</span>' +
-          '<p class="meal-text">' + esc(d.snackPm) + "</p>" +
-        "</div>";
-      daysEl.appendChild(article);
-    });
+      ageTabsEl.innerHTML = "";
+      ages.forEach(function (a) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "menu-age-tab";
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-controls", "menuDays");
+        btn.setAttribute("data-age", a.id);
+        btn.innerHTML = '<span class="menu-tab-main">' + esc(a.label) + '</span>' +
+          (a.sub ? '<span class="menu-tab-sub">' + esc(a.sub) + '</span>' : '');
+        btn.addEventListener("click", function () {
+          if (ageId === a.id) return;
+          ageId = a.id;
+          render();
+        });
+        ageTabsEl.appendChild(btn);
+      });
+    }
+
+    function differsAsideFromPlainKimchi(a, b) {
+      if (!a || !b) return false;
+      var la = a.lunch || [];
+      var lb = b.lunch || [];
+      if (la.length !== lb.length) return true;
+      for (var i = 0; i < la.length; i++) {
+        if (la[i] === lb[i]) continue;
+        var isLast = i === la.length - 1;
+        var plainKimchiPair = (la[i] === "백배추김치" && lb[i] === "배추김치") ||
+          (la[i] === "배추김치" && lb[i] === "백배추김치");
+        if (!isLast || !plainKimchiPair) return true;
+      }
+      return false;
+    }
+
+    function diffLabelFor(d) {
+      if (!d.infant || !d.child) return "";
+      var parts = [];
+      if (d.infant.snackAm !== d.child.snackAm) parts.push("오전 간식");
+      if (differsAsideFromPlainKimchi(d.infant, d.child)) parts.push("점심");
+      if (d.infant.snackPm !== d.child.snackPm) parts.push("오후 간식");
+      return parts.join("·");
+    }
+
+    function renderNotes() {
+      if (personEl) personEl.textContent = menu.nutritionist || "";
+      if (!notesEl) return;
+      var html = "";
+      if (Array.isArray(menu.nutritionNotes) && menu.nutritionNotes.length) {
+        html += '<div class="menu-nutrition-notes">' + menu.nutritionNotes.map(function (note) {
+          return '<p><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>' + esc(note) + '</span></p>';
+        }).join("") + '</div>';
+      }
+      if (menu.changeNote) {
+        html += '<p class="menu-change-note">' + esc(menu.changeNote) + '</p>';
+      }
+      if (menu.allergens || menu.intake) {
+        html += '<details class="menu-allergen-details"><summary>알레르기 유발 물질 및 섭취량 기준 보기</summary><div class="menu-allergen-body">';
+        if (menu.allergens) html += '<p>' + esc(menu.allergens) + '</p>';
+        if (menu.intake) html += '<p>' + esc(menu.intake) + '</p>';
+        html += '</div></details>';
+      }
+      notesEl.innerHTML = html;
+    }
 
     function activateDay(index) {
-      $all(".menu-tab", tabsEl).forEach(function (t, i) {
+      dayIndex = index;
+      $all(".menu-tab", dayTabsEl).forEach(function (t, i) {
         var on = i === index;
         t.classList.toggle("is-active", on);
         t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
       });
       $all(".menu-day", daysEl).forEach(function (p, i) {
         p.classList.toggle("is-active", i === index);
       });
     }
 
-    tabsEl.addEventListener("keydown", function (e) {
-      var tabs = $all(".menu-tab", tabsEl);
-      var cur = tabs.indexOf(document.activeElement);
-      if (cur < 0) return;
-      var next = null;
-      if (e.key === "ArrowRight") next = tabs[(cur + 1) % tabs.length];
-      if (e.key === "ArrowLeft") next = tabs[(cur - 1 + tabs.length) % tabs.length];
-      if (next) {
-        e.preventDefault();
-        next.focus();
-        activateDay(tabs.indexOf(next));
+    function render() {
+      var week = menu.weeks[weekIndex];
+      if (!week) return;
+      if (dayIndex >= week.days.length) dayIndex = 0;
+
+      setActiveTab(weekTabsEl, ".menu-week-tab", function (tab, i) { return i === weekIndex; });
+      setActiveTab(ageTabsEl, ".menu-age-tab", function (tab) { return tab.getAttribute("data-age") === ageId; });
+
+      if (titleEl) titleEl.textContent = week.title || menu.title || "식단표";
+      if (badgeEl) {
+        badgeEl.hidden = !week.badge;
+        badgeEl.textContent = week.badge || "";
       }
-    });
+
+      dayTabsEl.innerHTML = "";
+      daysEl.innerHTML = "";
+      daysEl.style.setProperty("--menu-cols", String(Math.min(week.days.length, 5)));
+
+      week.days.forEach(function (d, i) {
+        var shortDate = String(d.date || "").replace(/^12월\s*/, "");
+        var tab = document.createElement("button");
+        tab.type = "button";
+        tab.className = "menu-tab" + (i === dayIndex ? " is-active" : "");
+        tab.id = "menuTab" + i;
+        tab.setAttribute("role", "tab");
+        tab.setAttribute("aria-controls", "menuDay" + i);
+        tab.setAttribute("aria-selected", i === dayIndex ? "true" : "false");
+        tab.tabIndex = i === dayIndex ? 0 : -1;
+        tab.innerHTML = '<span class="menu-tab-day">' + esc(d.day) + '요일</span>' +
+          '<span class="menu-tab-date">' + esc(shortDate) + '</span>';
+        tab.addEventListener("click", function () { activateDay(i); });
+        dayTabsEl.appendChild(tab);
+
+        var head = '<header class="menu-day-head">' +
+          '<div class="menu-day-date">' +
+            '<span class="menu-day-name">' + esc(shortDate) + '</span>' +
+            '<span class="menu-day-wd">' + esc(d.day) + '요일</span>' +
+          '</div>' +
+          '<span class="menu-day-en">' + esc(d.dayEn) + '</span>' +
+        '</header>';
+
+        var badges = "";
+        if (d.event) badges += '<span class="menu-event-badge">' + esc(d.event) + '</span>';
+        var diffLabel = d.holiday ? "" : diffLabelFor(d);
+        if (diffLabel) badges += '<span class="menu-diff-badge">영아·유아 차이 · ' + esc(diffLabel) + '</span>';
+        if (badges) head += '<div class="menu-day-badges">' + badges + '</div>';
+
+        var article = document.createElement("article");
+        article.className = "menu-day" + (d.holiday ? " menu-day-holiday" : "") + (i === dayIndex ? " is-active" : "");
+        article.id = "menuDay" + i;
+        article.setAttribute("role", "tabpanel");
+        article.setAttribute("aria-labelledby", "menuTab" + i);
+
+        if (d.holiday) {
+          article.innerHTML = head +
+            '<div class="menu-holiday">' +
+              '<span class="menu-holiday-icon"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></span>' +
+              '<strong>' + esc(d.holiday) + '</strong>' +
+              (d.holidayNote ? '<p>' + esc(d.holidayNote) + '</p>' : '') +
+            '</div>';
+        } else {
+          var profile = d[ageId] || d.infant || d.child || {};
+          var lunchItems = (profile.lunch || []).map(function (item) {
+            return '<li>' + esc(item) + '</li>';
+          }).join("");
+          article.innerHTML = head +
+            '<div class="meal meal-am">' +
+              '<span class="meal-label">오전 간식</span>' +
+              '<p class="meal-text">' + esc(profile.snackAm) + '</p>' +
+            '</div>' +
+            '<div class="meal meal-lunch">' +
+              '<span class="meal-label">점심</span>' +
+              '<ul class="lunch-list">' + lunchItems + '</ul>' +
+            '</div>' +
+            '<div class="meal meal-pm">' +
+              '<span class="meal-label">오후 간식</span>' +
+              '<p class="meal-text">' + esc(profile.snackPm) + '</p>' +
+            '</div>';
+        }
+        daysEl.appendChild(article);
+      });
+    }
+
+    buildTabs();
+    renderNotes();
+    render();
+
+    enableArrowKeys(weekTabsEl, ".menu-week-tab");
+    enableArrowKeys(ageTabsEl, ".menu-age-tab");
+    enableArrowKeys(dayTabsEl, ".menu-tab");
   })();
 
   /* ---------- 갤러리 필터 + 라이트박스 ---------- */
