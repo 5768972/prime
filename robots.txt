@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://5768972.github.io/prime/sitemap.xml
