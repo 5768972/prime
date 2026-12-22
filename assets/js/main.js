@@ -131,8 +131,8 @@
       lbCaption.textContent = it.getAttribute("data-caption") || img.getAttribute("alt") || "";
     }
 
-    function openLightbox(item, trigger) {
-      visible = items.filter(function (it) { return !it.classList.contains("is-hidden"); });
+    function openLightbox(item, trigger, group) {
+      visible = group || items.filter(function (it) { return !it.classList.contains("is-hidden"); });
       current = visible.indexOf(item);
       if (current < 0) return;
       lastTrigger = trigger || item;
@@ -156,6 +156,12 @@
 
     items.forEach(function (item) {
       item.addEventListener("click", function () { openLightbox(item, item); });
+    });
+
+    // 연령별 프로그램(만 0세 탭)의 사진도 같은 라이트박스로 크게 보기
+    var agePhotos = $all(".age-photo");
+    agePhotos.forEach(function (item) {
+      item.addEventListener("click", function () { openLightbox(item, item, agePhotos); });
     });
 
     if (lightbox) {

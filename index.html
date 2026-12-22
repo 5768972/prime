@@ -276,20 +276,20 @@
           <ul class="facility-grid">
             <li>
               <figure>
-                <img src="assets/img/facility-playground.jpg" width="900" height="675" alt="미끄럼틀과 모래밭이 있는 프라임어린이집 야외 놀이터" loading="lazy">
-                <figcaption>야외 놀이터</figcaption>
-              </figure>
-            </li>
-            <li>
-              <figure>
                 <img src="assets/img/facility-yard.jpg" width="900" height="675" alt="인조잔디 운동장에서 공놀이를 하는 아이들" loading="lazy">
                 <figcaption>인조잔디 운동장</figcaption>
               </figure>
             </li>
             <li>
               <figure>
-                <img src="assets/img/facility-indoor.jpg" width="800" height="600" alt="미끄럼틀과 공이 있는 프라임어린이집 실내놀이터" loading="lazy">
+                <img src="assets/img/facility-indoor.jpg" width="900" height="675" alt="미끄럼틀과 공이 있는 프라임어린이집 실내놀이터" loading="lazy">
                 <figcaption>실내놀이터</figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure>
+                <img src="assets/img/facility-playground.jpg" width="900" height="675" alt="미끄럼틀과 모래밭이 있는 프라임어린이집 야외 놀이터" loading="lazy">
+                <figcaption>야외 놀이터</figcaption>
               </figure>
             </li>
           </ul>
@@ -456,7 +456,8 @@
         </header>
 
         <div class="age-tabs reveal" role="tablist" aria-label="연령 선택">
-          <button class="age-tab is-active" role="tab" id="tab-age1" aria-controls="panel-age1" aria-selected="true" data-tab="age1" type="button">만 1세 <span>(3세)</span></button>
+          <button class="age-tab is-active" role="tab" id="tab-age0" aria-controls="panel-age0" aria-selected="true" data-tab="age0" type="button">만 0세 <span>(2세)</span></button>
+          <button class="age-tab" role="tab" id="tab-age1" aria-controls="panel-age1" aria-selected="false" data-tab="age1" type="button">만 1세 <span>(3세)</span></button>
           <button class="age-tab" role="tab" id="tab-age2" aria-controls="panel-age2" aria-selected="false" data-tab="age2" type="button">만 2세 <span>(4세)</span></button>
           <button class="age-tab" role="tab" id="tab-age3" aria-controls="panel-age3" aria-selected="false" data-tab="age3" type="button">만 3세 <span>(5세)</span></button>
           <button class="age-tab" role="tab" id="tab-age4" aria-controls="panel-age4" aria-selected="false" data-tab="age4" type="button">만 4세 <span>(6세)</span></button>
@@ -464,8 +465,57 @@
         </div>
 
         <div class="age-panels">
+          <!-- 만 0세 -->
+          <article class="age-panel is-active" id="panel-age0" role="tabpanel" aria-labelledby="tab-age0" data-panel="age0">
+            <div class="age-panel-head">
+              <span class="age-badge">만 0세 (2세)</span>
+              <h3>푸드브릿지로 시작하는 오감 놀이</h3>
+              <p>보고, 만지고, 냄새 맡으며 세상과 처음 친해지는 시기입니다. 오감놀이로 아이의 호기심을 열어 갑니다.</p>
+            </div>
+            <div class="age-panel-grid">
+              <div class="prog-col">
+                <h4><span class="prog-col-icon"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></span>특색활동 · 오감놀이</h4>
+                <ul class="chip-list">
+                  <li>푸드브릿지</li>
+                  <li>감각발달놀이</li>
+                  <li>오감발달 놀이활동</li>
+                </ul>
+              </div>
+              <div class="prog-col">
+                <h4><span class="prog-col-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span>만 0세 반 구성</h4>
+                <ul class="chip-list">
+                  <li>사랑1반</li>
+                  <li>사랑2반</li>
+                  <li>소망1반</li>
+                  <li>소망2반</li>
+                </ul>
+              </div>
+            </div>
+            <div class="age-photos">
+              <p class="age-photos-head">만 0세 활동 미리보기 <span>사진을 누르면 크게 볼 수 있어요</span></p>
+              <div class="age-photo-grid">
+                <button class="age-photo" type="button" data-caption="푸드브릿지 — 뻥튀기·곡물 오감놀이">
+                  <img src="assets/img/infant-food-1.jpg" width="800" height="600" alt="노란 볼풀 안에서 뻥튀기와 곡물을 만지며 노는 아기 세 명" loading="lazy">
+                  <span class="age-photo-cap">푸드브릿지 · 뻥튀기</span>
+                </button>
+                <button class="age-photo" type="button" data-caption="푸드브릿지 — 토마토 오감놀이">
+                  <img src="assets/img/infant-food-4.jpg" width="800" height="570" alt="토마토 앞치마를 입고 식탁 위 토마토를 만지는 아기 두 명" loading="lazy">
+                  <span class="age-photo-cap">푸드브릿지 · 토마토</span>
+                </button>
+                <button class="age-photo" type="button" data-caption="오감놀이 — 알록달록 물감 놀이">
+                  <img src="assets/img/infant-ogam-1.jpg" width="800" height="560" alt="검정 앞치마를 입고 큰 종이에 물감을 묻혀 노는 아기 네 명" loading="lazy">
+                  <span class="age-photo-cap">오감놀이 · 물감</span>
+                </button>
+                <button class="age-photo" type="button" data-caption="신체놀이 — 비닐 풍선과 폼롤러 놀이">
+                  <img src="assets/img/infant-play-2.jpg" width="800" height="600" alt="줄에 매달린 비닐 풍선을 컬러 폼롤러로 치며 노는 아기 네 명" loading="lazy">
+                  <span class="age-photo-cap">신체놀이 · 비닐 풍선·폼롤러</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
           <!-- 만 1세 -->
-          <article class="age-panel is-active" id="panel-age1" role="tabpanel" aria-labelledby="tab-age1" data-panel="age1">
+          <article class="age-panel" id="panel-age1" role="tabpanel" aria-labelledby="tab-age1" data-panel="age1" hidden>
             <div class="age-panel-head">
               <span class="age-badge">만 1세 (3세)</span>
               <h3>처음 만나는 놀이의 세계</h3>
@@ -622,7 +672,7 @@
               <h4>오감놀이</h4>
               <p class="special-age">만 0세, 1세 (2세, 3세)</p>
               <ul class="special-items">
-                <li>푸드 브릿지</li>
+                <li>푸드브릿지</li>
                 <li>감각발달놀이</li>
                 <li>오감발달 놀이활동</li>
               </ul>
@@ -685,6 +735,7 @@
 
         <div class="gallery-filters reveal" role="tablist" aria-label="활동별 사진 보기">
           <button class="filter is-active" type="button" role="tab" aria-selected="true" data-filter="all">전체</button>
+          <button class="filter" type="button" role="tab" aria-selected="false" data-filter="infant">만 0세 · 푸드브릿지</button>
           <button class="filter" type="button" role="tab" aria-selected="false" data-filter="swim">수영</button>
           <button class="filter" type="button" role="tab" aria-selected="false" data-filter="soccer">축구</button>
           <button class="filter" type="button" role="tab" aria-selected="false" data-filter="ballet">발레</button>
@@ -697,6 +748,13 @@
         </div>
 
         <div class="gallery-grid" id="galleryGrid">
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="푸드브릿지 — 뻥튀기·곡물 오감놀이" style="--photo:url('../img/infant-food-1.jpg')"><img src="assets/img/infant-food-1.jpg" width="800" height="600" alt="노란 볼풀 안에서 뻥튀기와 곡물을 만지며 노는 아기 세 명" loading="lazy"><span class="gallery-tag">푸드브릿지</span></button>
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="푸드브릿지 — 당근 오감놀이" style="--photo:url('../img/infant-food-2.jpg')"><img src="assets/img/infant-food-2.jpg" width="800" height="600" alt="노란 매트 위에서 채 썬 당근을 만지고 탐색하는 아기 세 명" loading="lazy"><span class="gallery-tag">푸드브릿지</span></button>
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="푸드브릿지 — 초록 채소 오감놀이" style="--photo:url('../img/infant-food-3.jpg')"><img src="assets/img/infant-food-3.jpg" width="800" height="600" alt="노란 풀장 안에서 초록 채소를 붓으로 문지르며 탐색하는 아기 세 명" loading="lazy"><span class="gallery-tag">푸드브릿지</span></button>
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="푸드브릿지 — 토마토 오감놀이" style="--photo:url('../img/infant-food-4.jpg')"><img src="assets/img/infant-food-4.jpg" width="800" height="570" alt="토마토 앞치마를 입고 식탁 위 토마토를 만지는 아기 두 명" loading="lazy"><span class="gallery-tag">푸드브릿지</span></button>
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="오감놀이 — 알록달록 물감 놀이" style="--photo:url('../img/infant-ogam-1.jpg')"><img src="assets/img/infant-ogam-1.jpg" width="800" height="560" alt="검정 앞치마를 입고 큰 종이에 물감을 묻혀 노는 아기 네 명" loading="lazy"><span class="gallery-tag">오감놀이</span></button>
+          <button class="gallery-item" type="button" data-cat="infant" data-caption="신체놀이 — 오색 리본 터널"><img src="assets/img/infant-play-1.jpg" width="720" height="900" alt="오색 비닐 리본이 늘어진 터널을 지나가는 아기들" loading="lazy"><span class="gallery-tag">신체놀이</span></button>
+          <button class="gallery-item is-soft" type="button" data-cat="infant" data-caption="신체놀이 — 비닐 풍선과 폼롤러 놀이" style="--photo:url('../img/infant-play-2.jpg')"><img src="assets/img/infant-play-2.jpg" width="800" height="600" alt="줄에 매달린 비닐 풍선을 컬러 폼롤러로 치며 노는 아기 네 명" loading="lazy"><span class="gallery-tag">신체놀이</span></button>
           <button class="gallery-item" type="button" data-cat="swim" data-caption="기초수영 &amp; 생존수영 — 용곡 C&amp;C 수영장"><img src="assets/img/swim-main.jpg" width="720" height="900" alt="수영장에서 선생님과 함께 물놀이하는 아이" loading="lazy"><span class="gallery-tag">수영</span></button>
           <button class="gallery-item" type="button" data-cat="ballet" data-caption="유아발레 — 음악에 맞춰"><img src="assets/img/ballet-2.jpg" width="720" height="900" alt="유아발레 수업에서 팔을 들어 올린 아이" loading="lazy"><span class="gallery-tag">발레</span></button>
           <button class="gallery-item" type="button" data-cat="soccer" data-caption="유아체육 &amp; 축구 — 프라임 FC 화이팅!"><img src="assets/img/soccer-3.jpg" width="800" height="1000" alt="축구 유니폼을 입고 단체로 응원하는 아이들" loading="lazy"><span class="gallery-tag">축구</span></button>
@@ -715,7 +773,7 @@
           <button class="gallery-item" type="button" data-cat="special" data-caption="무대 발표회 — 함께 만든 특별한 무대"><img src="assets/img/stage.jpg" width="720" height="900" alt="무대 위에서 단체로 공연하는 아이들" loading="lazy"><span class="gallery-tag">특색활동</span></button>
           <button class="gallery-item" type="button" data-cat="special" data-caption="체험활동 — 소방안전 체험 견학"><img src="assets/img/field-trip.jpg" width="720" height="900" alt="소방안전 체험 견학에 참여한 아이들" loading="lazy"><span class="gallery-tag">특색활동</span></button>
           <button class="gallery-item" type="button" data-cat="special" data-caption="체험활동 — 맑은물사업소 견학"><img src="assets/img/field-trip-2.jpg" width="720" height="900" alt="맑은물사업소 견학에서 설명을 듣고 있는 아이들" loading="lazy"><span class="gallery-tag">특색활동</span></button>
-          <button class="gallery-item" type="button" data-cat="facility" data-caption="실내놀이터 — 비 오는 날에도 신나게"><img src="assets/img/indoor-play.jpg" width="540" height="675" alt="미끄럼틀과 공이 있는 실내놀이터" loading="lazy"><span class="gallery-tag">시설</span></button>
+          <button class="gallery-item" type="button" data-cat="facility" data-caption="실내놀이터 — 비 오는 날에도 신나게"><img src="assets/img/indoor-play.jpg" width="720" height="900" alt="미끄럼틀과 공이 있는 실내놀이터" loading="lazy"><span class="gallery-tag">시설</span></button>
           <button class="gallery-item" type="button" data-cat="swim" data-caption="기초수영 &amp; 생존수영 — 물장구 연습"><img src="assets/img/swim-2.jpg" width="720" height="900" alt="물장구를 치며 웃는 아이와 수영 선생님" loading="lazy"><span class="gallery-tag">수영</span></button>
           <button class="gallery-item" type="button" data-cat="soccer" data-caption="유아체육 &amp; 축구 — 공을 향해 달려가는 아이들"><img src="assets/img/soccer-main.jpg" width="800" height="1000" alt="축구 경기에서 공을 향해 달려가는 아이들" loading="lazy"><span class="gallery-tag">축구</span></button>
           <button class="gallery-item" type="button" data-cat="ballet" data-caption="유아발레 — 발레리나의 자세"><img src="assets/img/ballet-main.jpg" width="720" height="900" alt="발레복을 입고 활짝 웃는 아이" loading="lazy"><span class="gallery-tag">발레</span></button>
